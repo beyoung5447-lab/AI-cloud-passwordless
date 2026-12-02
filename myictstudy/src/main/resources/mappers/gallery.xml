@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kr.co.ictedu.myictstudy.dao.GalleryDao">
+	<insert id="add" parameterType="gvo">
+		insert into gallery (num, title, contents, writer, reip, hit, gdate)
+		values (gallery_seq.nextval, #{title}, #{contents}, #{writer}, #{reip}, 0, sysdate)
+	</insert>
+	
+	<!-- 
+	insert all : open
+    into galleryimages (galleryid, IMAGENAME) values(gallery_seq.currval, 'a.png')
+    into galleryimages (galleryid, IMAGENAME) values(gallery_seq.currval, 'b.png')
+    into galleryimages (galleryid, IMAGENAME) values(gallery_seq.currval, 'c.png')
+	select * from dual : close
+	-->
+	<insert id="addImg" parameterType="java.util.List">
+		<selectKey keyProperty="id" resultType="int" order="BEFORE">
+			select gallery_seq.currval from dual
+		</selectKey>
+	
+		<foreach collection="list" item="image" separator=" " open="insert all"
+		close="select * from dual">
+			into galleryimages (galleryid, IMAGENAME) values(#{id}, #{image.imagename})
+		</foreach>
+	</insert>
+	
+	<select id="list" resultType="map" parameterType="map">
+	<!--json으로 매핑될 때 string type으로 변경해야 함. clob-->
+		select g.num, g.title, g.writer, to_char(g.contents) as contents, g.hit, g.reip, g.gdate,
+		g.row_num, gc.imagename from (
+		select num, title, writer, contents, hit, reip, gdate,
+		ROW_NUMBER() OVER(ORDER BY num desc) AS row_num FROM gallery
+		
+		<if test="searchType != null and searchValue != null">
+			<where>
+				<choose>
+					<when test="searchType == 1">
+						writer like '%'|| #{searchValue} ||'%'
+					</when>
+					<when test="searchType == 2">
+						title like '%'|| #{searchValue} ||'%'
+					</when>
+					<when test="searchType == 3">
+						contents like '%'|| #{searchValue} ||'%'
+					</when>
+				</choose>
+			</where>
+		</if>
+		
+		) g, (
+		select galleryid, imagename from(
+		select galleryid, imagename, row_number() over(PARTITION BY galleryid
+		order by imagename) as rn
+		from galleryimages
+		) where rn = 1
+		) gc
+		where g.num = gc.galleryid and g.row_num between #{begin} and #{end} order by num
+		desc
+	</select>
+	<select id="totalCount" resultType="int" parameterType="map">
+		select count(*) cnt from gallery
+		<if test="searchType != null and searchValue != null">
+			<where>
+				<choose>
+					<when test="searchType == 1">
+						writer like '%'|| #{searchValue} ||'%'
+					</when>
+					<when test="searchType == 2">
+						title like '%'|| #{searchValue} ||'%'
+					</when>
+					<when test="searchType == 3">
+						contents like '%'|| #{searchValue} ||'%'
+					</when>
+				</choose>
+			</where>
+		</if>
+	</select>
+	<!--파라미터 타입으로 매개변수를 받아서 상세 페이지를 검색 하고 해당 하는 GalleryVO를 반환한다ㅏ-->
+	<!--<select id="detail" parameterType="int" resultType="gvo">
+		select num, title, writer, contents, hit, reip, gdate from gallery where num=#{num}
+	</select>-->  
+	<delete id="delete" parameterType="int">
+		delete from gallery where num=#{num}
+	</delete>
+	
+</mapper>
