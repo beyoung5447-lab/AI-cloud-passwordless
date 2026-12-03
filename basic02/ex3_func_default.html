@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <hr>
+    <p id="target"></p>
+    <script>
+
+        function multiple(a, b = 5, c = 10) {
+            return a * b + c;
+        }
+
+        console.log(`${multiple(5, 10, 20)}`);
+
+        console.log(`${multiple(10, 20)}`);
+
+        console.log(`${multiple(30)}`);
+        console.log("***********************");
+        let myAdd = function (a, b) {
+            return a + b;
+
+        }
+        document.write(`익명함수 실행 ${myAdd(19, 1)}`);
+        (function () {
+            let userName = "테스형";
+            document.write(`안녕하세요${userName}님!`);
+        })();
+        (function (a, b) {
+            let sum = a + b;
+            alert("sum" + sum);
+        })(100, 200);
+    </script>
+</body>
+
+</html>

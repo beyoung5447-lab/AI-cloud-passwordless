@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" id="num" placeholder="숫자 입력" min="1">
+    <button type="button" onclick="myBtn1()">콘솔 출력(myBtn1)</button>
+    <button type="button" onclick="myBtn2()">화면 출력(myBtn2)</button>
+    <button type="button" id="dombtn1">while문 출력(dombtn1)</button>
+    <div id="result"></div>
+
+    <script>
+        function myBtn1() {
+            let num = document.getElementById("num").value;
+            console.log(`num => ${num}`);
+        }
+
+        function myBtn2() {
+            let num = document.getElementById("num").value;
+            console.log(`num => ${num}`);
+            document.getElementById("result").innerHTML = "num : " + num;
+        }
+
+        // 2. DOM 객체에 이벤트를 익명함수로 정의하는 방법
+        document.getElementById("dombtn1").onclick = function () {
+            let num = parseInt(document.getElementById("num").value, 10);
+            console.log(`type -> ${typeof num} , ${num}`);
+
+            if (Number.isNaN(num) || num < 1) {
+                document.getElementById("result").innerHTML = "<p>1 이상의 숫자를 입력하세요.</p>";
+                return;
+            }
+
+            let i = 1; // 초기식
+            let res = "<h3>while문 출력</h3>";
+            while (i <= num) { // 조건식
+                res += "<p>" + i + "</p>"; // 실행문
+                i++; // 증감식
+            }
+            document.getElementById("result").innerHTML = res;
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+    
+    let book1 = {
+      title: "ICT Password Less",
+      content: "오늘은 리액트에서 자주 사용되는 자바스크립트 객체!",
+      hit: 100
+    };
+    console.log(typeof(book1)); 
+    console.log(book1);
+    
+    book1.hit=1000;
+    console.log(`조회수 : ${book1.hit}`);
+   
+    book1.pages=50;
+    console.log(book1);
+
+    
+    delete book1.pages;
+    console.log(book1);
+    
+    book1.author=undefined;
+    console.log(book1);
+  </script>
+</body>
+
+</html>

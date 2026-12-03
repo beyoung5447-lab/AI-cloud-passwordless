@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex7_Object.html</title>
+</head>
+
+<body>
+    <p><input type="text" name="author" id="author">
+        <input type="button" value="등록" id="btn3">
+    </p>
+    <p><input type="button" value="구입" id="btn1">
+        <input type="button" value="읽기" id="btn2">
+    </p>
+    <div id="target"></div>
+</body>
+<script>
+        
+        let book = {
+            title: "책과 콩나물",
+            pages: 500,
+            buy: function () {
+                return `${this.author}님이 ${this.title}책을 구입했다.`
+            },
+            read() {
+                return `${this.author}님이 이제 ${this.title}책을 읽을수 있다.`;
+            }
+        }
+
+        document.getElementById("btn3")
+            .addEventListener("click", function () {
+                
+                book.author = document.getElementById("author").value;
+                console.log(book);
+            });
+            document.getElementById("btn1").addEventListener("click",
+            function () {
+                document.getElementById("target").innerHTML =
+                    "<p style=\"color:red\">" + book.buy() + "</p>";
+            });
+        
+        document.getElementById("btn2").addEventListener("click",
+            function () {
+                document.getElementById("target").innerHTML =
+                    "<p style=\"color:blue\">" + book.read() + "</p>";
+            });
+    </script>
+</html>

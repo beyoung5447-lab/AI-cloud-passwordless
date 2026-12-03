@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex1_js.html</title>
+    <style>
+        body{text-align:center;}
+        h1{background-color:orange; cursor:pointer;}
+    </style>
+</head>
+<body>
+    <h1 id="heading"> 나의 첫번째 자바스크립트</h1>
+    <p id="text">위의 텍스트 클릭 해보기</p>
+    <script>
+        let heading = document.getElementById("heading");
+        heading.onclick = function(){
+            heading.style.backgroundColor = "skyblue";
+             }
+    </script>
+</body>
+</html>

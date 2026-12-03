@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <input type="text" id="msg">
+    <input type="text" id="msg2">
+    <div id="target"></div>
+    <div id="target2"></div>
+    <button id="btn1" onclick="myMessage1()">click</button>
+    <button id="btn2" onclick="">click2</button>
+</body>
+<script>
+    function myMessage1(){
+        let message = document.getElementById("msg");
+        let target = document.getElementById("target");
+        let res = message.value +"^^";
+        target.innerHTML=`<span>${res}</span>`;
+    }
+    
+</script>
+
+</html>

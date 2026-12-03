@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+   
+    let n1 = Number('123ABC');
+    document.write(`Number1 => ${n1} , ${typeof (n1)} <br>`);
+    
+    document.write(`Number2 => ${Number('123ABC')} , ${n1} <br>`);
+   
+    document.write(`parseInt()1 => ${parseInt('123')} ,
+    ${typeof (parseInt('123'))} <br>`);
+      
+      document.write(`parseInt()2 => ${parseInt('123AB')} ,
+    ${typeof (parseInt('123AB'))} <br>`);
+      
+    document.write(`parseFloat()2 => ${parseFloat('123.45')} ,
+    ${typeof (parseFloat('123.45'))} <br>`);
+      
+      document.write(`parseFloat()2 => ${parseFloat('123.45ABC')} ,
+    ${typeof (parseFloat('123.45ABC'))} <br>`);
+      document.write(`${String(123)}<br>`);
+      document.write(`${Boolean(1)}<br>`);
+      document.write(`${Boolean(2)}<br>`);
+      document.write(`${Boolean('aaaaa')} <br>`);
+      document.write(`${Boolean('')}<br>`);
+      document.write(`${Boolean(' ')}<br>`);
+
+  </script>
+</body>
+</html>

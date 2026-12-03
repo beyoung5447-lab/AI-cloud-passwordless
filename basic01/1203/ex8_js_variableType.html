@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script> 
+    let num1 = 10;
+    console.log(`typeof : ${num1} => ${typeof (num1)}`); //typeof : 10 => number
+    
+    let bigIntNumber = 1234567890123456789012345678901234567890n;
+    console.log(`typeof : ${bigIntNumber} => ${typeof (bigIntNumber)}`);//BigInt
+    
+    let maxValue = Number.MAX_VALUE;
+    
+    console.log(`Number.MAX_VALUE => ${maxValue}`);
+    let minValue = Number.MIN_VALUE;
+    console.log(minValue); // 5e-324
+    console.log(`typeof : ${typeof (minValue)}`); //typeof : number
+    console.log("-------------------------------");
+    
+    let greeting = "Hello!";
+    console.log(`typeof : ${greeting} => ${typeof (greeting)}`);
+    
+    let isEmpty = true;
+    console.log(`typeof : ${isEmpty} => ${typeof (isEmpty)}`);
+    let seasons =['봄','여름','가을','겨울'];
+    console.log(`typeof:${seasons} => ${typeof (seasons)},${seasons[3]}`);
+    console.log('length:${seasons.length}');
+    console.log("-----------------");
+    let date = new Date();
+    console.log(`typeof:${date}=> ${typeof(date)}`);
+    let undefinedVar;
+    console.log(`typeof : ${undefinedVar} =>
+    ${typeof (undefinedVar)}`);
+    let nullVar = null;
+    console.log(`typeof : ${nullVar} =>
+      ${typeof (nullVar)}`); 
+   
+  </script>
+</body>
+</html>
