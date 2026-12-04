@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ex1_constructor.html</title>
+</head>
+<body>
+  <button id="btn1">Click</button>
+  <script src="js/constructor-1.js"></script>
+  <script>
+    document.getElementById("btn1").addEventListener("click",function(){
+      myTest();
+    });
+    const book1= new Book("리액트 기본 1",664,false);
+      const book2= new Book("리액트 기본 2",300,true);
+      console.log(`${book1.title} - ${book1.pages} 쪽 - ${book1.finish()}`);
+    console.log(`${book2.title} - ${book2.pages} 쪽 - ${book2.finish()}`);
+
+  </script>
+</body>
+</html>

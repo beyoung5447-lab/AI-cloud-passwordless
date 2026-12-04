@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex10_jq.html</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    <div>
+        제목 : <input type="text" name="mtitle" id="mtitle"><hr>
+        <input type="text" name="mwriter" id="mwriter"><br>
+        <button type="button" id="btnPost">전송</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        //문서의 DOM이 준비되었을 때 실행
+        $(function(){
+           
+            $("#btnPost").click(function(){
+                let memo = {
+                mtitle: $("#mtitle").val(),
+                mwriter: $("#mwriter").val(),
+
+            }
+                //alert("잘 동작!"+$("#mtitle").val());
+                $.ajax({
+                    url:"http://192.168.0.53:9001/myictstudy/ajax/post",
+                    type:"POST",
+                    contentType:"application/json",
+                    data:JSON.stringify(memo),
+                    dataType:"json",
+                    success:function(res){
+                        console.log(res);
+                        $('#result').html(res){
+                            console.log(res);
+                            let resv =`{res.message},작성자:${res.writer},메모:${res.title}</p>`;
+                        }
+
+                    },
+                    error:function(xhr){
+                        console.log(xhr);
+                    }
+
+                })
+            });
+        });
+    </script>
+</body>
+</html>

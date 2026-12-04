@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        let evenNumbers = [];
+        numbers.forEach((n) => {
+            if (n % 2 === 0) {
+                evenNumbers.push(n);
+            }
+        });
+        console.log(evenNumbers);
+        console.log("========================");
+        let evenNumbers2 = new Array();
+        for (let e of numbers) {
+            evenNumbers2.push(e);
+
+        }
+        console.log(evenNumbers2);
+        console.log("===================");
+        let evenNumbers3 = numbers.filter(e => e % 2 === 0);
+        console.log(evenNumbers3);
+    </script>
+</body>
+
+</html>

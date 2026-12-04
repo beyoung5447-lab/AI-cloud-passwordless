@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex3_array.html</title>
+</head>
+<body>
+    <h1>배열 요소 정렬</h1>
+    <script>
+        let numbers = [6, 9, 21, 18];
+      
+       document.write(numbers.sort(function(a,b){
+        return a - b;
+
+       }));
+       document.write();
+       document.write("<hr>");
+document.write(numbers.sort((a, b) => a - b));
+document.write("<hr>");
+document.write(numbers.reverse());
+const users =[
+    {name:"테스형",age:30},
+    {name:"우스형",age:20},
+    {name:"고스형",age:25}
+]
+document.write("<hr>");
+let userSort=[...users];
+console.log(userSort);
+userSort.sort((a,b)=> a.age - b.age);
+console.log(userSort);
+document.write("<hr>");
+        document.write("<h2>배열의 맨끝에 제거 ,추가 :pop(),push()</h2>");
+        let animals = ["tiger", "lion", "bear", "bird"];
+        console.log("--------------------pop/push -------------------");
+        let arrLen = animals.length;
+        for (let i = 0; i < arrLen; i++) {
+            console.log(animals.pop());
+        }
+        console.log(animals); 
+        console.log(animals.length);
+        for (let i = 0; i < 4; i++) {
+            animals.push("호랑이 + i");
+        }
+        console.log(animals); 
+        console.log(animals.length);
+    </script>
+</body>
+</html>

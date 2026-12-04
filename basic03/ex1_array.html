@@ -1,0 +1,48 @@
+<html lang="ko">
+</head>
+<body>
+    <script>
+        
+        let season = [];
+        console.log(season.length);
+        console.log("***********");
+        
+        season[0] = 'spring';
+        season[1] = "summer";
+        console.log(season);
+        console.log(season.length);
+        console.log("***********");
+        
+        let pets = ["dog","cat","parrot"];
+        console.log(pets);
+
+       
+        let fruits = new Array("사과","복숭아","포도");
+        console.log(fruits.length);
+        fruits[4] = "배"; 
+       
+        console.log(`비어있는 인덱스 출력 ${fruits[3]}`); //undefined
+        console.log(fruits.length);
+        console.log("***********");
+       
+        document.write("<h2>기본 for</h2>");
+        for(let i=0; i<fruits.length; i++){
+            document.write(`<p>${fruits[i]}</p>`);
+        }
+        document.write("<hr>");
+        document.write("<h2>forEach()</h2>");
+        let animals = ["tiger","lion","bear","bird"];
+        
+        animals.forEach((e,i)=>{
+            document.writeln(`<p> ${i} => ${e}`);
+                });
+        document.write('<hr>');
+        animals.forEach((e,i,array)=>{
+            document.write(`<p>[${array}][${i}] => ${e}</p>`);
+        });
+    
+
+    </script>
+</body>
+</html>
+

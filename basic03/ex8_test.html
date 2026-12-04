@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <a href="https://www.naver.com/">네이버</a>
+    <div style="width: 800px; margin: auto;">
+        <h1>Ajax 예제</h1>
+        <table style="width: 100%;">
+            <thead style="background-color: blueviolet; color: aliceblue; text-align: center;">
+                <tr>
+                    <td>이름</td>
+                    <td>메세지</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="result">
+                    <td id="name"></td>
+                    <td id="message"></td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2"><button id="btn1">클릭</button></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    <script>
+        function sendAjaxRequest() {
+            let xhr = new XMLHttpRequest();
+            let url = "http://192.168.0.53:9001/myictstudy/message";
+            xhr.open("GET", url, true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState == 4 && xhr.status === 200) {
+                    console.log(`Response${xhr.responseText}`);
+                }
+            };
+            xhr.send();
+        } document.getElementById("btn1").addEventListener("click", function () { sendAjaxRequest(); }); </script>
+</body>
+
+</html>

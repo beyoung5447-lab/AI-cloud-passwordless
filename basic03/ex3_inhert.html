@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    제목 : <input type="text" id="title"><br>
+    price : <input type="number" id="price"><br>
+    major : <input type="text" id="major"><br>
+    <button id="btn1">구입</button>
+    <hr>
+    <div id="res"></div>
+    <script src="js/inhert.js"></script>
+    <script>
+        document.getElementById("btn1").onclick = function () {
+            let title = document.getElementById("title").value;
+            let price = parseInt(document.getElementById("price").value);
+            let major = document.getElementById("major").value;
+            console.log(title);
+            const book = new TextBook(title,price,major);
+            console.log(book.buyTextBook()); //자식의 메서드 호출
+            console.log(book.buy());//부모의 메서드 호출
+            let resv = `자식 : ${book.buyTextBook()} , ${book.buy()}`;
+            document.getElementById("res").innerHTML = resv;
+        }
+    </script>
+</body>
+</html>

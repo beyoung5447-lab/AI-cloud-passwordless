@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="target"></div>
+    <script>
+        let varr = ["양배추", "토마토", "피클"];
+        let meat = ["불고기"];
+        let myBurger = varr.concat("빵", varr);
+        console.log(myBurger);
+
+        document.write('<hr>');
+        myBurger.forEach((e, i, array) => {
+            document.write(`<p>[${array}][${i}] => ${e}</p>`);
+        });
+
+        let res = "";
+        document.getElementById('target').innerHTML = res;
+
+        console.log("----------------");
+        console.log("-------전개연산 ... ---------");
+        let cheese = ["모짜렐라", "슈레드"];
+
+        let cheeseBurger = ["빵", ...varr, ...cheese];
+        console.log(`전개연산 : ${cheeseBurger}`);
+
+        console.log("----------------");
+        let fruits = ["apple", "banana", "grape"];
+
+        fruits.forEach((e) => {
+            console.log(e);
+        });
+        console.log("-----------------------");
+
+        console.log(...fruits);
+        let myfruits = ["체리", "딸기", ...fruits];
+        console.log(myfruits);
+
+        document.write(fruits.join(','));
+
+        function sum(x, y, z) {
+            console.log(x, y, z);
+            return x + y + z;
+        }
+
+        const numbers = [1, 2, 3, 5];
+        document.write(`가장 원칙적인 방법으로 전달 : <p>${sum(numbers[0], numbers[1], numbers[2])}</p>`);
+        document.write(`<p>${sum.apply(null, numbers)}</p>`);
+
+        const pp = { name: "테스형" };
+        function testApply(age, address) {
+            console.log(this.name);
+            console.log(age);
+            console.log(address);
+        }
+        testApply.apply(pp, [25, "종로"]);
+
+        document.write(`<p>...numbers : ${sum(...numbers)}</p>`);
+
+        
+        function addNum(...numb) {
+            let sum = 0;
+            for (let e of numb) {
+                sum += e;
+            }
+            console.log("***********");
+            return sum;
+        }
+
+        console.log("********************");
+        document.write(`<p>매개변수 2개 전달 ${addNum(1, 3)}</p>`);
+        document.write(`<p>매개변수 5개 전달 ${addNum(1, 3, 5, 7, 9)}</p>`);
+    </script>
+</body>
+</html>
