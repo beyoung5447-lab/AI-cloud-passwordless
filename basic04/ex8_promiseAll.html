@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function getData1(msg, time) {
+      return new Promise(resolve => {
+        setTimeout(() => { resolve(msg); }, time);
+      });
+    }
+
+    //Promise.all([
+    //  getData1("사과", 1000),
+    //  getData1("바나나", 1500),
+    //  getData1("포도", 500)
+    //]).then(res => {
+    //  console.log("모든 과일이 만들어 졌습니다.", res);
+    //}).catch(err => {
+    //  console.log("에러발생", err);
+    //});
+
+    function getData2(msg, time, choose = true) {
+      return new Promise((resolve, reject) => {
+        if (choose) {
+          setTimeout(() => { resolve(msg); }, time);
+        } else {
+          setTimeout(() => { reject(msg); }, time);
+        }
+      });
+    }
+
+    Promise.all([
+      getData2("사과", 1000),
+      getData2("바나나", 1500, false), 
+      getData2("포도", 500)
+    ]).then(res => {
+      console.log("모든 과일이 만들어 졌습니다.", res);
+    }).catch(err => {
+      console.log("에러발생", err);
+    });
+    </script>
+</body>
+</html>

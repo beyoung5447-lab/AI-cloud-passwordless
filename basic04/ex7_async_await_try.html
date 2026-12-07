@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ex7_async_await_try_catch.html</title>
+</head>
+
+<body>
+    <div style="width: 300px; margin: 20px auto;">
+        <h1>로그인</h1>
+        <input type="text" name="username" id="username" placeholder="사용자 입력(admin or guest)">
+        <button onclick="run()">Login</button>
+        <div id="result"></div>
+        <script>
+            function demoLogin(user) {
+                return new Promise((resolve, reject) => {
+                    setTimeout(() => {
+                        if (user === "admin") {
+                            console.log("이제 만들어짐!!");
+                            resolve("로그인 성공 : 관리자님 환영!");
+                        } else {
+                            reject("로그인 실패: 접근 권한이 없음!");
+                        }
+                    }, 1000);
+                });
+            }
+
+            async function run() {
+                const rawUser = document.getElementById("username").value;
+                const user = rawUser.trim().toLowerCase();
+                const resultEl = document.getElementById("result");
+
+                if (!user) {
+                    resultEl.innerHTML = "사용자 이름을 입력하세요.";
+                    return;
+                }
+
+                resultEl.innerHTML = "로그인 처리 중...";
+
+                try {
+                    const msg = await demoLogin(user);
+                    console.log(`msg => ${msg}`);
+                    resultEl.innerHTML = msg;
+                } catch (error) {
+                    console.error(`error => ${error}`);
+                    resultEl.innerHTML = error;
+                }
+            }
+        </script>
+    </div>
+</body>
+
+</html>
