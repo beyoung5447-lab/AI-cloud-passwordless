@@ -1,0 +1,5 @@
+// library install list
+// yarn add => package.json
+// react router 6 version
+// -- yarn add --dev @types/react-router-dom 
+yarn add react-router-dom@6 yarn list v1.22.22 install success 
