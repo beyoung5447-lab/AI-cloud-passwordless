@@ -1,0 +1,145 @@
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    text-align: center;
+    background-color: #fff0e5;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.header h2 {
+    color: #ec591f;
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+.header p {
+    color: #777;
+    margin: 0;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.formGroup label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.formGroup input,
+.formGroup textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    outline: none;
+    border-color: #ec591f;
+}
+
+.formGroup textarea {
+    min-height: 160px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.imageGroup {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.preview {
+    width: 100%;
+    height: 230px;
+    background-color: #f8f8f8;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.preview span {
+    color: #999;
+    font-size: 14px;
+}
+
+.buttonGroup {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.submitButton,
+.resetButton {
+    padding: 13px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.submitButton {
+    background-color: #ec591f;
+    color: white;
+}
+
+.submitButton:hover {
+    background-color: #d94b15;
+}
+
+.resetButton {
+    background-color: #e9e9e9;
+    color: #333;
+}
+
+.resetButton:hover {
+    background-color: #ddd;
+}
+
+.buttonGroup button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .imageGroup {
+        grid-template-columns: 1fr;
+    }
+}
